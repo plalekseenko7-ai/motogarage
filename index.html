@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MotoGarage — Світ мотокросу</title>
+<style>
+:root{--bg:#0b0d10;--panel:#171b20;--text:#f4f6f8;--muted:#aab2bd;--lime:#d6ff2f;--line:#ffffff20}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+header{position:sticky;top:0;z-index:10;background:#0b0d10ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{max-width:1160px;margin:auto;padding:17px 24px;display:flex;justify-content:space-between;align-items:center;gap:18px}
+.logo{font-size:24px;font-weight:950;letter-spacing:1px}.logo span{color:var(--lime)}
+nav a{color:#e9edf2;text-decoration:none;font-size:14px;margin-left:19px}nav a:hover{color:var(--lime)}
+.hero{min-height:650px;display:flex;align-items:center;background:linear-gradient(90deg,#090b0feF 4%,#090b0fbd 48%,#090b0f18 100%),url('https://images.unsplash.com/photo-1533112050809-b85548ba39c4?auto=format&fit=crop&w=2000&q=90') center 48%/cover}
+.wrap{max-width:1160px;margin:auto;padding:0 24px}.hero .wrap{padding-top:95px;padding-bottom:95px}
+.kicker{font-size:12px;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:var(--lime)}
+h1{font-size:clamp(48px,8vw,92px);line-height:.93;max-width:780px;margin:20px 0 18px;font-weight:950}h1 span{color:var(--lime)}
+.hero p{max-width:570px;color:#d6dbe2;font-size:18px;line-height:1.7}
+.btn{display:inline-block;margin-top:18px;background:var(--lime);color:#11150a;text-decoration:none;font-weight:900;padding:15px 24px;border-radius:3px}
+section{max-width:1160px;margin:auto;padding:78px 24px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:30px}
+h2{font-size:clamp(30px,4vw,42px);margin:0}.section-head p{max-width:480px;color:var(--muted);line-height:1.65;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-4px);border-color:#d6ff2f88}
+.card img{width:100%;height:245px;display:block;object-fit:cover}.content{padding:21px}.label{font-size:11px;color:var(--lime);font-weight:900;letter-spacing:2px}.content h3{font-size:24px;margin:9px 0}.content p{color:var(--muted);line-height:1.65;margin:0}
+.photo-wide{width:100%;height:420px;object-fit:cover;border-radius:9px;display:block;border:1px solid var(--line)}
+.brand-feature{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px;margin-top:22px}
+.brand-feature img{width:100%;height:310px;object-fit:cover;border-radius:7px}.brand-feature p{color:var(--muted);line-height:1.8}.brand-feature h3{font-size:30px;margin:10px 0}
+.brand-feature.reverse img{order:2}
+.gallery{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:210px 210px;gap:14px}.gallery img{width:100%;height:100%;object-fit:cover;border-radius:7px;border:1px solid var(--line)}.gallery img:first-child{grid-row:span 2}
+.notice{background:#171b20;border-left:4px solid var(--lime);padding:18px 20px;color:#cbd2dc;line-height:1.7;margin-top:24px;border-radius:3px}
+footer{border-top:1px solid var(--line);padding:30px 24px;text-align:center;color:#89929e;font-size:13px}
+@media(max-width:800px){nav{flex-wrap:wrap}.links{width:100%;display:flex;gap:14px;overflow:auto}.links a{margin:0;white-space:nowrap}.hero{min-height:570px}.grid{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:12px}.brand-feature{grid-template-columns:1fr}.brand-feature.reverse img{order:0}.gallery{grid-template-columns:1fr 1fr;grid-template-rows:180px 180px 180px}.gallery img:first-child{grid-row:auto;grid-column:span 2}.photo-wide{height:270px}section{padding:58px 18px}}
+
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.price-card{background:var(--panel);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.price-card img{width:100%;height:245px;object-fit:cover;display:block;cursor:zoom-in}
+.price-card .content{padding:21px}
+.price{display:inline-block;margin:10px 0 12px;padding:9px 12px;background:#d6ff2f;color:#11150a;font-weight:950;border-radius:4px}
+.price-card p{color:var(--muted);line-height:1.65}
+.detail-btn{border:1px solid var(--lime);background:transparent;color:var(--lime);padding:10px 14px;border-radius:4px;font-weight:800;cursor:pointer}
+.detail-btn:hover{background:var(--lime);color:#11150a}
+#photoModal{display:none;position:fixed;inset:0;z-index:50;background:#000e;align-items:center;justify-content:center;padding:22px}
+#photoModal.open{display:flex}
+.modal-box{position:relative;max-width:900px;width:100%;max-height:92vh;overflow:auto;background:#171b20;border:1px solid #ffffff30;border-radius:10px;padding:18px}
+.modal-box img{width:100%;max-height:62vh;object-fit:contain;background:#090b0f;border-radius:6px}
+.modal-box h3{font-size:26px;margin:16px 0 8px}
+.modal-box p{color:#cbd2dc;line-height:1.7}
+.modal-close{position:absolute;right:26px;top:25px;border:0;border-radius:50%;width:38px;height:38px;font-size:23px;cursor:pointer;background:var(--lime);color:#111}
+@media(max-width:800px){.price-grid{grid-template-columns:1fr}.price-card img{height:220px}}
+
+
+.admin-section{border-top:1px solid var(--line)}
+.admin-login,.admin-panel{max-width:850px;margin:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px}
+.admin-login{max-width:460px}
+.admin-login input,.admin-panel input,.admin-panel textarea{width:100%;padding:12px;margin:7px 0 14px;background:#0b0d10;border:1px solid #ffffff35;border-radius:5px;color:var(--text);font:inherit}
+.admin-panel textarea{min-height:85px;resize:vertical}
+.admin-panel label{display:block;color:#d6dbe2;font-size:13px;font-weight:700}
+.admin-actions{display:flex;gap:10px;flex-wrap:wrap}
+.admin-msg{color:var(--lime);min-height:22px}
+.admin-hidden{display:none!important}
+.admin-note{color:var(--muted);font-size:13px;line-height:1.6}
+
+</style>
+</head>
+<body>
+<header><nav><div class="logo">MOTO<span>GARAGE</span></div><div class="links">
+<a href="#brands">Бренди</a><a href="#models">Моделі</a><a href="#prices">Ціни й огляд</a><a href="#track">Мототрек</a><a href="#gallery">Галерея</a><a href="#safety">Безпека</a><a href="#admin">Адмін</a>
+</div></nav></header>
+<main>
+<div class="hero"><div class="wrap"><div class="kicker">Світ кросових мотоциклів</div><h1>БРУД. ШВИДКІСТЬ.<br><span>MOTOGARAGE.</span></h1><p>Інформаційний сайт про мотокрос і відомі бренди кросових мотоциклів: KTM, Yamaha та Kawasaki. Фото, огляд моделей і атмосфера справжньої траси.</p><a class="btn" href="#brands">Дивитися бренди</a></div></div>
+
+<section id="brands"><div class="section-head"><h2>Три відомі бренди</h2><p>Кожен виробник має власний стиль, кольори та історію у світі мотокросу.</p></div>
+<div class="grid">
+<article class="card"><img src="https://images.unsplash.com/photo-1533112050809-b85548ba39c4?auto=format&fit=crop&w=1100&q=85" alt="Мотокросовий мотоцикл на ґрунтовій трасі"><div class="content"><span class="label">AUSTRIA · ORANGE</span><h3>KTM</h3><p>Помаранчевий стиль і спортивна лінійка SX. Один із найвідоміших брендів у мотокросі.</p></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1765518571100-75f5b26dbadf?auto=format&fit=crop&w=1100&q=85" alt="Кросовий мотоцикл на трасі"><div class="content"><span class="label">JAPAN · BLUE</span><h3>Yamaha</h3><p>Синій колір і серія YZ. Yamaha має велику історію в позашляхових мотозмаганнях.</p></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1778512548242-e4c2c019fa8c?auto=format&fit=crop&w=1100&q=85" alt="Мотокросова траса та райдер"><div class="content"><span class="label">JAPAN · GREEN</span><h3>Kawasaki</h3><p>Зелений гоночний стиль і серія KX, добре відома прихильникам мотокросу.</p></div></article>
+</div></section>
+
+<section id="models"><div class="section-head"><h2>Огляд модельних лінійок</h2><p>Приклади відомих кросових серій. Це навчальна вітрина для ознайомлення з брендами, а не магазин.</p></div>
+<div class="brand-feature"><img src="https://images.unsplash.com/photo-1533112050809-b85548ba39c4?auto=format&fit=crop&w=1200&q=85" alt="Мотоцикл на мотокросовій трасі"><div><span class="label">KTM · SX</span><h3>KTM SX / SX-F</h3><p>Сімейство кросових моделей KTM. У назвах лінійки SX можна зустріти двотактні моделі, а SX-F — чотиритактні. Помаранчевий дизайн став візитівкою бренду.</p></div></div>
+<div class="brand-feature reverse"><img src="https://images.unsplash.com/photo-1765518571100-75f5b26dbadf?auto=format&fit=crop&w=1200&q=85" alt="Мотоцикл на ґрунтовій трасі"><div><span class="label">YAMAHA · YZ</span><h3>Yamaha YZ / YZ-F</h3><p>Кросова лінійка Yamaha з характерним синім оформленням. Серія YZ давно асоціюється з мотокросом і спортивними трасами.</p></div></div>
+<div class="brand-feature"><img src="https://images.unsplash.com/photo-1778512548242-e4c2c019fa8c?auto=format&fit=crop&w=1200&q=85" alt="Райдер на мотокросовій трасі"><div><span class="label">KAWASAKI · KX</span><h3>Kawasaki KX</h3><p>Серія KX — кросові мотоцикли Kawasaki. Їх легко впізнати за фірмовим зеленим кольором і спортивним дизайном.</p></div></div>
+
+</section>
+
+<section id="prices"><div class="section-head"><h2>Ціни та детальний огляд</h2><p>Окремий каталог із фотографіями, описами й орієнтовною вартістю популярних кросових модельних лінійок.</p></div>
+<div class="price-grid">
+<article class="price-card">
+<img src="https://images.unsplash.com/photo-1533112050809-b85548ba39c4?auto=format&fit=crop&w=1400&q=90" alt="Кросовий мотоцикл у стилі KTM" onclick="showPhoto(this,'KTM SX-F','Кросова лінійка KTM із фірмовим помаранчевим дизайном. Моделі SX-F належать до чотиритактного сімейства. Виробник створює їх для спеціально підготовлених мотокросових трас.','Орієнтир: приблизно 10 000–12 000 доларів США')">
+<div class="content"><span class="label">AUSTRIA · ORANGE</span><h3>KTM SX-F</h3><div class="price">≈ $10 000–12 000</div><p>Спортивна чотиритактна лінійка KTM. Відома яскравим дизайном і гоночною спрямованістю.</p><button class="detail-btn" onclick="showPhoto(this.parentElement.parentElement.querySelector('img'),'KTM SX-F','Кросова лінійка KTM із фірмовим помаранчевим дизайном. Моделі SX-F належать до чотиритактного сімейства. Виробник створює їх для спеціально підготовлених мотокросових трас.','Орієнтир: приблизно 10 000–12 000 доларів США')">Розгорнути опис</button></div>
+</article>
+<article class="price-card">
+<img src="https://images.unsplash.com/photo-1765518571100-75f5b26dbadf?auto=format&fit=crop&w=1400&q=90" alt="Кросовий мотоцикл у стилі Yamaha" onclick="showPhoto(this,'Yamaha YZ-F','Серія YZ-F — чотиритактні кросові мотоцикли Yamaha. Їх вирізняє синє оформлення та багаторічна присутність бренду в мотокросі. Конкретні характеристики залежать від моделі й року випуску.','Орієнтир: приблизно 9 000–11 000 доларів США')">
+<div class="content"><span class="label">JAPAN · BLUE</span><h3>Yamaha YZ-F</h3><div class="price">≈ $9 000–11 000</div><p>Відома кросова серія Yamaha з характерним синім кольором і спортивним дизайном.</p><button class="detail-btn" onclick="showPhoto(this.parentElement.parentElement.querySelector('img'),'Yamaha YZ-F','Серія YZ-F — чотиритактні кросові мотоцикли Yamaha. Їх вирізняє синє оформлення та багаторічна присутність бренду в мотокросі. Конкретні характеристики залежать від моделі й року випуску.','Орієнтир: приблизно 9 000–11 000 доларів США')">Розгорнути опис</button></div>
+</article>
+<article class="price-card">
+<img src="https://images.unsplash.com/photo-1778512548242-e4c2c019fa8c?auto=format&fit=crop&w=1400&q=90" alt="Кросовий мотоцикл у стилі Kawasaki" onclick="showPhoto(this,'Kawasaki KX','Сімейство KX — мотокросові моделі Kawasaki, які легко впізнати за зеленим фірмовим кольором. Лінійка охоплює різні класи мотоциклів; комплектація та характеристики залежать від конкретної версії.','Орієнтир: приблизно 9 000–10 500 доларів США')">
+<div class="content"><span class="label">JAPAN · GREEN</span><h3>Kawasaki KX</h3><div class="price">≈ $9 000–10 500</div><p>Кросова лінійка Kawasaki у фірмовому зеленому стилі, відома прихильникам мотоспорту.</p><button class="detail-btn" onclick="showPhoto(this.parentElement.parentElement.querySelector('img'),'Kawasaki KX','Сімейство KX — мотокросові моделі Kawasaki, які легко впізнати за зеленим фірмовим кольором. Лінійка охоплює різні класи мотоциклів; комплектація та характеристики залежать від конкретної версії.','Орієнтир: приблизно 9 000–10 500 доларів США')">Розгорнути опис</button></div>
+</article>
+</div>
+<div class="notice">Ціни наведені лише як приблизні довідкові орієнтири для навчального проєкту, у доларах США. Вони можуть відрізнятися залежно від року випуску, країни, комплектації, податків і стану мотоцикла. Це не пропозиція продажу.</div>
+</section>
+
+<section id="track"><div class="section-head"><h2>Атмосфера мототреку</h2><p>Ґрунтова траса, повороти, пил і стрибки — саме такі фотографії передають характер мотокросу.</p></div>
+<img class="photo-wide" src="https://images.unsplash.com/photo-1505807514643-8521e260c67e?auto=format&fit=crop&w=1800&q=90" alt="Гонка з кросовими мотоциклами на трасі">
+<div class="notice">Мотокрос є небезпечним видом спорту. Цей сайт має інформаційний характер: тренування та участь у змаганнях потребують належного захисту, підготовки й нагляду кваліфікованих дорослих фахівців.</div>
+</section>
+
+<section id="gallery"><div class="section-head"><h2>Фотогалерея</h2><p>Кросові мотоцикли та справжня атмосфера змагань на бездоріжжі.</p></div>
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1533112050809-b85548ba39c4?auto=format&fit=crop&w=1200&q=85" alt="Кросовий мотоцикл на трасі">
+<img src="https://images.unsplash.com/photo-1765518571100-75f5b26dbadf?auto=format&fit=crop&w=900&q=85" alt="Мотокрос на ґрунтовій трасі">
+<img src="https://images.unsplash.com/photo-1778512548242-e4c2c019fa8c?auto=format&fit=crop&w=900&q=85" alt="Райдер на бездоріжжі">
+<img src="https://images.unsplash.com/photo-1505807514643-8521e260c67e?auto=format&fit=crop&w=900&q=85" alt="Мотокросова гонка">
+<img src="https://images.unsplash.com/photo-1533112050809-b85548ba39c4?auto=format&fit=crop&w=900&q=85" alt="Мотоцикл на ґрунтовій трасі">
+</div></section>
+
+
+<section id="admin" class="admin-section">
+  <div class="section-head"><h2>Панель адміністратора</h2><p>Керування інформацією в каталозі MotoGarage.</p></div>
+  <div class="admin-login" id="adminLogin">
+    <span class="label">ЗАКРИТИЙ ДОСТУП</span>
+    <h3>Вхід адміністратора</h3>
+    <label for="adminPassword">Пароль</label>
+    <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Введи пароль">
+    <button class="detail-btn" type="button" onclick="adminSignIn()">Увійти</button>
+    <p class="admin-msg" id="loginMessage" aria-live="polite"></p>
+    <p class="admin-note">Це демонстраційний захист для локального HTML-файлу. Він не є повноцінною системою безпеки для опублікованого сайту.</p>
+  </div>
+  <div class="admin-panel admin-hidden" id="adminPanel">
+    <div class="admin-actions" style="justify-content:space-between;align-items:center">
+      <h3>Редагування каталогу</h3><button class="detail-btn" type="button" onclick="adminSignOut()">Вийти</button>
+    </div>
+    <p class="admin-note">Зміни зберігаються в цьому браузері на цьому пристрої.</p>
+    <div id="adminFields"></div>
+    <div class="admin-actions">
+      <button class="detail-btn" type="button" onclick="saveAdminChanges()">Зберегти зміни</button>
+      <button class="detail-btn" type="button" onclick="resetAdminChanges()">Скинути зміни</button>
+    </div>
+    <p class="admin-msg" id="saveMessage" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="safety"><div class="section-head"><h2>Екіпірування та безпека</h2><p>Захисне спорядження — важлива частина мотоспорту.</p></div>
+<div class="grid">
+<article class="card"><img src="https://images.unsplash.com/photo-1765518571100-75f5b26dbadf?auto=format&fit=crop&w=900&q=85" alt="Мотоспорт на трасі"><div class="content"><span class="label">01 · ЗАХИСТ</span><h3>Шолом та окуляри</h3><p>Для мотоспорту потрібні сертифікований шолом і спеціальні захисні окуляри.</p></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1778512548242-e4c2c019fa8c?auto=format&fit=crop&w=900&q=85" alt="Райдер у захисному спорядженні"><div class="content"><span class="label">02 · СПОРЯДЖЕННЯ</span><h3>Мотоботи й захист</h3><p>Мотоботи, рукавиці та захист тіла є важливими елементами екіпірування.</p></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1505807514643-8521e260c67e?auto=format&fit=crop&w=900&q=85" alt="Мотокросова траса"><div class="content"><span class="label">03 · ПІДГОТОВКА</span><h3>Безпечне середовище</h3><p>Спортивні заняття мають відбуватися лише на спеціально обладнаних трасах під наглядом фахівців.</p></div></article>
+</div></section>
+</main>
+<footer>© 2026 MotoGarage · Навчальний інформаційний проєкт про мотокрос · Фото: Unsplash</footer>
+
+<div id="photoModal" role="dialog" aria-modal="true" aria-label="Детальний перегляд фотографії">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closePhoto()" aria-label="Закрити">×</button>
+    <img id="modalImage" src="" alt="">
+    <h3 id="modalTitle"></h3>
+    <p id="modalDescription"></p>
+    <p id="modalPrice" class="label"></p>
+  </div>
+</div>
+<script>
+function showPhoto(image, title, description, price){
+  const modal=document.getElementById('photoModal');
+  document.getElementById('modalImage').src=image.src;
+  document.getElementById('modalImage').alt=image.alt;
+  document.getElementById('modalTitle').textContent=title;
+  document.getElementById('modalDescription').textContent=description;
+  document.getElementById('modalPrice').textContent=price;
+  modal.classList.add('open');
+}
+function closePhoto(){document.getElementById('photoModal').classList.remove('open');}
+document.getElementById('photoModal').addEventListener('click',function(e){if(e.target===this)closePhoto();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePhoto();});
+</script>
+
+
+<script>
+const ADMIN_PASSWORD_HASH = "de2ae17bf361f4fc51dd920e784d9331cdd57a5f11dac99f209083947c2ac9f2";
+const ADMIN_ITEMS = [
+  {title:"KTM SX-F", price:"≈ $10 000–12 000", description:"Кросова лінійка KTM із фірмовим помаранчевим дизайном. Моделі SX-F належать до чотиритактного сімейства.", image:"https://images.unsplash.com/photo-1533112050809-b85548ba39c4?auto=format&fit=crop&w=1400&q=90"},
+  {title:"Yamaha YZ-F", price:"≈ $9 000–11 000", description:"Серія YZ-F — чотиритактні кросові мотоцикли Yamaha. Їх вирізняє синє оформлення та спортивний дизайн.", image:"https://images.unsplash.com/photo-1765518571100-75f5b26dbadf?auto=format&fit=crop&w=1400&q=90"},
+  {title:"Kawasaki KX", price:"≈ $9 000–10 500", description:"Сімейство KX — мотокросові моделі Kawasaki, які легко впізнати за зеленим фірмовим кольором.", image:"https://images.unsplash.com/photo-1778512548242-e4c2c019fa8c?auto=format&fit=crop&w=1400&q=90"}
+];
+function currentAdminItems(){
+  try {
+    const saved=JSON.parse(localStorage.getItem('motogarage_admin_items'));
+    if(Array.isArray(saved)&&saved.length===3)return saved;
+  } catch(e) {}
+  return ADMIN_ITEMS.map(x=>({...x}));
+}
+function renderAdminFields(){
+  const items=currentAdminItems();
+  document.getElementById('adminFields').innerHTML=items.map((item,i)=>`
+    <div style="border-top:1px solid var(--line);padding:18px 0">
+      <span class="label">МОДЕЛЬ ${i+1}</span>
+      <label>Назва<input data-field="title" data-index="${i}" value="${escapeAdmin(item.title)}"></label>
+      <label>Орієнтовна ціна<input data-field="price" data-index="${i}" value="${escapeAdmin(item.price)}"></label>
+      <label>Опис<textarea data-field="description" data-index="${i}">${escapeAdmin(item.description)}</textarea></label>
+      <label>Посилання на фотографію<input data-field="image" data-index="${i}" value="${escapeAdmin(item.image)}"></label>
+    </div>`).join('');
+}
+function escapeAdmin(value){
+  return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+async function adminSignIn(){
+  const entered=document.getElementById('adminPassword').value;
+  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(entered));
+  const hash=Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,'0')).join('');
+  if(hash===ADMIN_PASSWORD_HASH){
+    document.getElementById('adminLogin').classList.add('admin-hidden');
+    document.getElementById('adminPanel').classList.remove('admin-hidden');
+    document.getElementById('loginMessage').textContent='';
+    renderAdminFields();
+  }else{
+    document.getElementById('loginMessage').textContent='Неправильний пароль. Спробуй ще раз.';
+  }
+}
+function adminSignOut(){
+  document.getElementById('adminPanel').classList.add('admin-hidden');
+  document.getElementById('adminLogin').classList.remove('admin-hidden');
+  document.getElementById('adminPassword').value='';
+}
+function saveAdminChanges(){
+  const values=currentAdminItems();
+  document.querySelectorAll('#adminFields [data-field]').forEach(input=>{
+    values[Number(input.dataset.index)][input.dataset.field]=input.value.trim();
+  });
+  localStorage.setItem('motogarage_admin_items',JSON.stringify(values));
+  updateCatalog(values);
+  document.getElementById('saveMessage').textContent='Зміни збережено в цьому браузері!';
+}
+function updateCatalog(values){
+  const cards=document.querySelectorAll('#prices .price-card');
+  cards.forEach((card,i)=>{
+    if(!values[i])return;
+    card.querySelector('h3').textContent=values[i].title;
+    card.querySelector('.price').textContent=values[i].price;
+    card.querySelector('.content p').textContent=values[i].description;
+    card.querySelector('img').src=values[i].image;
+    card.querySelector('img').alt=values[i].title;
+  });
+}
+function resetAdminChanges(){
+  localStorage.removeItem('motogarage_admin_items');
+  const defaults=ADMIN_ITEMS.map(x=>({...x}));
+  updateCatalog(defaults);
+  renderAdminFields();
+  document.getElementById('saveMessage').textContent='Початкові дані відновлено.';
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  const saved=currentAdminItems();
+  if(localStorage.getItem('motogarage_admin_items'))updateCatalog(saved);
+  document.getElementById('adminPassword').addEventListener('keydown',e=>{if(e.key==='Enter')adminSignIn();});
+});
+</script>
+
+</body></html>
